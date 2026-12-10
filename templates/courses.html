@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Danh sách học phần | UniSlot</title>
+    <link rel="stylesheet" href="/static/dashboard.css">
+    <link rel="stylesheet" href="/static/courses.css">
+</head>
+<body>
+<div class="app-container">
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-icon">U</div>
+            <div class="brand-name">UniSlot</div>
+        </div>
+
+        <nav class="sidebar-menu">
+            <p class="menu-heading">MENU CHÍNH</p>
+
+            <a href="/dashboard" class="menu-item">
+                <span class="menu-icon">▦</span>
+                <span>Tổng quan</span>
+            </a>
+
+            <a href="/courses" class="menu-item active">
+                <span class="menu-icon">▤</span>
+                <span>Học phần</span>
+            </a>
+
+            <div class="menu-item disabled">
+                <span class="menu-icon">▦</span>
+                <span>Lịch học</span>
+            </div>
+
+            <div class="menu-item disabled">
+                <span class="menu-icon">◷</span>
+                <span>Lịch sử đăng ký</span>
+            </div>
+
+            <p class="menu-heading account-heading">TÀI KHOẢN</p>
+
+            <a href="/logout" class="menu-item logout-item">
+                <span class="menu-icon">⇥</span>
+                <span>Đăng xuất</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">UniSlot - Student Portal</div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div class="topbar-left">
+                <h2>Học phần</h2>
+                <p>Danh sách lớp học phần đang mở đăng ký</p>
+            </div>
+
+            <div class="topbar-right">
+                <div class="user-info">
+                    <strong>{{TEN_DANG_NHAP}}</strong>
+                    <span>Sinh viên</span>
+                </div>
+                <div class="user-avatar">SV</div>
+            </div>
+        </header>
+
+        <section class="courses-content">
+
+            <div class="courses-heading">
+                <div>
+                    <h1>Danh sách lớp học phần</h1>
+                    <p>Tra cứu các lớp học phần trong đợt đăng ký hiện tại.</p>
+                </div>
+
+                <a href="/dashboard" class="back-button">
+                    ← Quay lại tổng quan
+                </a>
+            </div>
+
+            <div class="courses-summary">
+                <div class="summary-card">
+                    <span class="summary-icon">▤</span>
+                    <div>
+                        <p>Tổng số lớp</p>
+                        <strong>{{TONG_SO_LOP}}</strong>
+                    </div>
+                </div>
+
+                <div class="summary-card">
+                    <span class="summary-icon available">✓</span>
+                    <div>
+                        <p>Lớp còn chỗ</p>
+                        <strong>{{SO_LOP_CON_CHO}}</strong>
+                    </div>
+                </div>
+
+                <div class="summary-card">
+                    <span class="summary-icon full">!</span>
+                    <div>
+                        <p>Lớp đã đủ sĩ số</p>
+                        <strong>{{SO_LOP_DAY}}</strong>
+                    </div>
+                </div>
+            </div>
+            <div id="registrationMessage" class="registration-message">
+    {{THONG_BAO_DANG_KY}}
+</div>
+            <div class="courses-panel">
+
+                <div class="courses-panel-heading">
+                    <div>
+                        <h2>Các lớp đang mở</h2>
+                        <p>Thông tin được lấy trực tiếp từ hệ thống.</p>
+                    </div>
+                </div>
+
+                <div class="courses-toolbar">
+                    <input
+                        type="text"
+                        id="courseSearch"
+                        placeholder="Tìm theo mã lớp hoặc tên học phần..."
+                        autocomplete="off"
+                    >
+                    <span id="resultCount">{{TONG_SO_LOP}} lớp học phần</span>
+                </div>
+
+                <div class="courses-table-wrap">
+                    <table class="courses-table">
+                        <thead>
+                            <tr>
+                                <th>Mã lớp</th>
+                                <th>Học phần</th>
+                                <th>Tín chỉ</th>
+                                <th>Giảng viên</th>
+                                <th>Sĩ số</th>
+                                <th>Tình trạng</th>
+                                <th>Thao tác</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="courseTableBody">
+                            {{DANH_SACH_LOP}}
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="emptySearch" class="empty-search" style="display:none">
+                    Không tìm thấy lớp học phần phù hợp.
+                </div>
+
+            </div>
+
+            <div class="courses-note">
+                <span>ⓘ</span>
+                <p>
+                    Thông tin lớp học phần được cập nhật từ cơ sở dữ liệu UniSlot.
+Sinh viên có thể đăng ký lớp học phần trực tiếp tại cột Thao tác.
+                </p>
+            </div>
+
+        </section>
+
+        <footer class="main-footer">
+            UniSlot - Hệ thống đăng ký học phần
+        </footer>
+
+    </main>
+</div>
+
+<script>
+const searchInput = document.getElementById("courseSearch");
+const tableBody = document.getElementById("courseTableBody");
+const emptySearch = document.getElementById("emptySearch");
+const resultCount = document.getElementById("resultCount");
+
+searchInput.addEventListener("input", function () {
+    const keyword = this.value.trim().toLowerCase();
+    const rows = Array.from(tableBody.querySelectorAll("tr"));
+    let visible = 0;
+
+    rows.forEach(function (row) {
+        const content = row.textContent.toLowerCase();
+        const matched = content.includes(keyword);
+
+        row.style.display = matched ? "" : "none";
+
+        if (matched) visible++;
+    });
+
+    emptySearch.style.display =
+        visible === 0 && rows.length > 0 ? "block" : "none";
+
+    resultCount.textContent = visible + " lớp học phần";
+});
+</script>
+
+</body>
+</html>

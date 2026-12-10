@@ -1,0 +1,231 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#173d70">
+    <title>Tổng quan | UniSlot</title>
+    <link rel="stylesheet" href="/static/dashboard.css">
+</head>
+
+<body>
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            <div class="brand-logo">U</div>
+            <div class="brand-name">UniSlot</div>
+        </div>
+
+        <nav class="sidebar-menu">
+            <p class="menu-heading">MENU CHÍNH</p>
+
+            <a href="/dashboard" class="menu-item active" aria-current="page">
+                <span class="menu-icon">▦</span>
+                <span>Tổng quan</span>
+            </a>
+
+            <a href="/courses" class="menu-item">
+             <span class="menu-icon">▤</span>
+             <span>Học phần</span>
+            </a>
+
+            <div class="menu-item disabled" title="Chức năng đang phát triển">
+                <span class="menu-icon">▦</span>
+                <span>Lịch học</span>
+            </div>
+
+            <div class="menu-item disabled" title="Chức năng đang phát triển">
+                <span class="menu-icon">◷</span>
+                <span>Lịch sử đăng ký</span>
+            </div>
+
+            <p class="menu-heading account-heading">TÀI KHOẢN</p>
+
+            <a href="/logout" class="menu-item logout-item">
+                <span class="menu-icon">⇥</span>
+                <span>Đăng xuất</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="footer-line"></div>
+            <p>UniSlot © 2026</p>
+            <span>University Course Registration</span>
+        </div>
+
+    </aside>
+
+    
+    <main class="main-content">
+
+       
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <h2>Tổng quan</h2>
+                <p>Chào mừng bạn quay trở lại UniSlot!</p>
+            </div>
+
+            <div class="topbar-user">
+                <div class="user-avatar">SV</div>
+
+                <div class="user-info">
+                    <strong>{{TEN_DANG_NHAP}}</strong>
+                    <span>Sinh viên · {{MA_SV}}</span>
+                </div>
+            </div>
+
+        </header>
+
+      
+        <section class="dashboard-content">
+
+            
+            <div class="page-heading">
+                <div>
+                    <h1>Tổng quan học tập</h1>
+                    <p>Theo dõi tình trạng đăng ký học phần của bạn.</p>
+                </div>
+
+                <div class="student-code">
+                    Mã sinh viên:
+                    <strong>{{MA_SV}}</strong>
+                </div>
+            </div>
+
+            
+            <section class="registration-banner">
+
+                <div class="banner-icon">▣</div>
+
+                <div class="banner-info">
+                    <span>ĐỢT ĐĂNG KÝ HIỆN TẠI</span>
+                    <h3>{{DOT_DANG_KY}}</h3>
+                    <p>Học kỳ: {{HOC_KY}}</p>
+                </div>
+
+                <div class="banner-status">
+                    <span class="status-dot"></span>
+                    Đang theo dõi
+                </div>
+
+            </section>
+
+           
+            <section class="statistics-section">
+
+                <div class="section-heading">
+                    <h2>Thống kê đăng ký học phần</h2>
+                    <p>Các thông tin được cập nhật từ hệ thống.</p>
+                </div>
+
+                <div class="stats-grid">
+
+                   
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <div class="stat-icon blue">▣</div>
+                            <span class="stat-label">
+                                Tổng tín chỉ đã đăng ký
+                            </span>
+                        </div>
+
+                        <div class="stat-value">
+                            {{TONG_TIN_CHI}}
+                        </div>
+
+                        <div class="stat-description">
+                            Giới hạn: {{GIOI_HAN_TIN_CHI}} tín chỉ
+                        </div>
+                    </article>
+
+                    
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <div class="stat-icon green">✓</div>
+                            <span class="stat-label">
+                                Lớp đã đăng ký
+                            </span>
+                        </div>
+
+                        <div class="stat-value">
+                            {{SO_LOP_DA_DANG_KY}}
+                        </div>
+
+                        <div class="stat-description">
+                            Lớp học phần đã được xác nhận
+                        </div>
+                    </article>
+
+                   
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <div class="stat-icon orange">◷</div>
+                            <span class="stat-label">
+                                Lớp đang chờ
+                            </span>
+                        </div>
+
+                        <div class="stat-value">
+                            {{SO_LOP_CHO}}
+                        </div>
+
+                        <div class="stat-description">
+                            Lớp học phần trong danh sách chờ
+                        </div>
+                    </article>
+
+                   
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <div class="stat-icon purple">▤</div>
+                            <span class="stat-label">
+                                Đợt đăng ký
+                            </span>
+                        </div>
+
+                        <div class="stat-value stat-period">
+                            {{DOT_DANG_KY}}
+                        </div>
+
+                        <div class="stat-description">
+                            Học kỳ {{HOC_KY}}
+                        </div>
+                    </article>
+
+                </div>
+
+            </section>
+
+            
+            <aside class="information-card">
+
+                <div class="information-icon">i</div>
+
+                <div class="information-content">
+                    <h3>Lưu ý dành cho sinh viên</h3>
+
+                    <p>
+                        Vui lòng kiểm tra thông tin đăng ký học phần
+                        thường xuyên để theo dõi tình trạng các lớp học phần.
+                    </p>
+                </div>
+
+            </aside>
+
+        </section>
+
+
+        <footer class="main-footer">
+            UniSlot - Hệ thống đăng ký học phần
+        </footer>
+
+    </main>
+
+</div>
+</body>
+</html>
