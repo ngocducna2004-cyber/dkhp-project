@@ -1,0 +1,77 @@
+1. Cài đặt và chạy chương trình
+Các file và thư mục cần có:
+Tên file/thư mục	Chức năng
+CMakeLists.txt	Cấu hình biên dịch dự án
+main.cpp	File chương trình chính
+database.sql	Tạo cơ sở dữ liệu UniSlot
+data_sample.sql	Thêm dữ liệu mẫu
+database/	Chứa database.h, database.cpp, kết nối SQL Server
+third_party/Crow/	Thư viện Crow phục vụ xây dựng web
+WEB/web_server.cpp	Xử lý máy chủ web và các đường dẫn
+
+Các bước thực hiện:
+
+Bước 1: Cài đặt các công cụ cần thiết:
+- C++ compiler (MinGW/GCC).
+- CMake.
+- SQL Server và SQL Server ODBC Driver 18.
+Bước 2: Mở SQL Server Management Studio, thực thi database.sql để tạo cơ sở dữ liệu, sau đó thực thi data_sample.sql để thêm dữ liệu mẫu.
+
+Bước 3: Mở PowerShell tại thư mục gốc dự án và biên dịch:
+cmake -S . -B build -G "MinGW Makefiles"
+cmake --build build -j1
+
+
+Bước 4: Chạy chương trình:
+.\build\UniSlotWeb.exe
+
+
+Bước 5: Mở trình duyệt và truy cập:
+3. Hướng dẫn sử dụng các chức năng
+3.1. Chức năng sinh viên
+Các file liên quan:
+- dashboard/dashboard.h
+- dashboard/dashboard.cpp
+- dashboard/course_list.h
+- dashboard/course_list.cpp
+- registration/registration.h
+- registration/registration.cpp
+- templates/dashboard.html
+- templates/courses.html
+- static/dashboard.css
+Sinh viên có thể thực hiện:
+1. Xem thông tin tài khoản và mã sinh viên.
+2. Xem thông tin đợt đăng ký học phần.
+3.2. Chức năng giảng viên
+Các file liên quan:
+- templates/teacher.html
+- static/dashboard.css
+- WEB/web_server.cpp
+Giảng viên đăng nhập bằng tài khoản có vai trò GV để truy cập giao diện dành cho giảng viên.
+
+Các chức năng được hiển thị theo phạm vi triển khai hiện tại của hệ thống.
+Dùng các tài khoản dưới đây để kiểm tra hệ thống:
+Vai trò	Tên đăng nhập	Mật khẩu
+Quản trị viên	admin	123456
+Giảng viên	gv001	123456
+Sinh viên	sv001	123456
+3.3. Chức năng quản trị viên
+Các file liên quan:
+- dashboard/admin_dashboard.h
+- dashboard/admin_dashboard.cpp
+- dashboard/admin_accounts.h
+- dashboard/admin_accounts.cpp
+- dashboard/admin_courses.h
+- dashboard/admin_courses.cpp
+- dashboard/admin_classes.h
+- dashboard/admin_classes.cpp
+- dashboard/admin_registration_periods.h
+- dashboard/admin_registration_periods.cpp
+Quản trị viên có thể thực hiện:
+1. Trang tổng quan: Theo dõi tổng số sinh viên, giảng viên, học phần và lớp học phần.
+2. Quản lý tài khoản: Xem danh sách, tìm kiếm, khóa và mở khóa tài khoản.
+3. Quản lý học phần: Thêm, sửa, xóa và tìm kiếm học phần; quản lý thông tin khoa.
+4. Quản lý lớp học phần: Thêm, sửa, xóa và theo dõi thông tin lớp học phần.
+5. Quản lý đợt đăng ký: Thêm, sửa, xóa và theo dõi thời gian, trạng thái, giới hạn tín chỉ của các đợt đăng ký.
+Nếu cần khởi động lại hệ thống, thực hiện lại lệnh:
+.\build\UniSlotWeb.exe
